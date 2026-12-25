@@ -1,165 +1,429 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Siddharth Singh | Data Science Student</title>
-  <meta name="description" content="Portfolio of Siddharth Singh, a B.Tech Computer Science (Data Science) student working with Python, SQL, Pandas and Power BI.">
-  <meta property="og:title" content="Siddharth Singh | Data Science Student">
-  <meta property="og:description" content="Data science student working with Python, SQL, Pandas and Power BI. Projects in exploratory data analysis and public-health data.">
+  <title>Siddharth Singh — Data Science Student</title>
+  <meta name="description" content="Portfolio of Siddharth Singh, a B.Tech Computer Science (Data Science) student in Chandigarh. Interactive analysis of water quality data, Netflix and IPL datasets, built with Python, SQL and Power BI.">
+  <meta property="og:title" content="Siddharth Singh — Data Science Student">
+  <meta property="og:description" content="I clean messy datasets and ask what they actually say. Interactive data explorer, project notebooks and contact.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://siddharth9729.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ss-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
       <a class="brand" href="#top">Siddharth Singh</a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#toolbox">Toolbox</a>
+        <a href="#background">Background</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+        <a class="resume-link" href="resume.pdf" target="_blank" rel="noopener">Résumé <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13"/></svg>
+        </button>
+      </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <section class="hero container" id="top">
-      <p class="eyebrow">B.Tech CSE (Data Science) · CGC Jhanjeri, Chandigarh</p>
-      <h1>Siddharth Singh</h1>
-      <p class="lead">I'm a data science student working with Python, SQL, Excel and Power BI. I like taking a messy dataset and turning it into something readable: cleaning it, exploring it, and charting what is actually going on.</p>
-      <p class="hero-note">Currently looking for data analyst and business intelligence internships.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        <a class="btn" href="https://github.com/siddharth9729" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/siddharthsinghworkk" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://www.kaggle.com/siddharthsingh431" target="_blank" rel="noopener">Kaggle</a>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Data science student · Chandigarh, India</p>
+          <h1 class="hero-title">
+            <span class="title-line">Siddharth</span>
+            <span class="title-line"><em>Singh</em><span class="title-dot">.</span></span>
+          </h1>
+          <p class="hero-lede">B.Tech Computer Science (Data Science), 2024–2028. I clean messy datasets and ask what they actually say — with Python, SQL, Excel and Power BI.</p>
+          <p class="hero-avail">Open to data analyst and business intelligence internships</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#work">See the work
+              <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v9M3.2 7.6 7 11.4l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <dl class="hero-stats">
+            <div><dt>Region-year records analysed</dt><dd data-count="3000">3,000</dd></div>
+            <div><dt>Ball-by-ball deliveries parsed</dt><dd data-count="150460">150,460</dd></div>
+            <div><dt>Netflix titles inspected</dt><dd data-count="8807">8,807</dd></div>
+            <div><dt>Variables tested on one outcome</dt><dd data-count="18">18</dd></div>
+          </dl>
+          <p class="scroll-cue" aria-hidden="true">Scroll <span></span></p>
+        </div>
       </div>
     </section>
 
-    <section class="section container" id="about">
-      <h2>About</h2>
-      <p>I'm a B.Tech Computer Science and Engineering student (Data Science specialization, 2024–2028) at CGC Jhanjeri. Most of what I know beyond coursework comes from building projects: cleaning raw datasets with Pandas, writing SQL queries, making charts with Matplotlib and Seaborn, and putting the findings together in Power BI and presentations.</p>
-      <p>My work so far includes a capstone analysis of water quality and infant mortality across 3,000 regions, and a set of exploratory analysis notebooks on Zomato, Netflix, Sleep Health and IPL datasets. Both are on GitHub.</p>
-    </section>
-
-    <section class="section container" id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <article class="project">
-          <h3>Global Water Pollution and Infant Mortality Analysis</h3>
-          <p class="project-sub">Capstone project</p>
-          <p>Cleaned and analysed a 24-column dataset covering water quality and public health across 3,000 regions (2000–2024). Tested whether lead contamination drives infant mortality and found a near-zero correlation (r = -0.01), then compared healthcare access and other socio-economic indicators. Findings were presented in a Power BI dashboard and slide deck.</p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>Pandas</li>
-            <li>NumPy</li>
-            <li>Matplotlib</li>
-            <li>Seaborn</li>
-            <li>Power BI</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/siddharth9729/water-pollution-infant-mortality" target="_blank" rel="noopener">View repository</a>
+    <!-- WORK -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <div>
+            <h2 class="sec-title">Selected work</h2>
+            <p class="sec-sub">Two projects, one question running through both: <em>what is the data actually saying?</em></p>
           </div>
+        </header>
+
+        <!-- Water project -->
+        <article class="project reveal" id="water-project">
+          <div class="project-head">
+            <div>
+              <p class="kicker">Capstone project · Python · Power BI</p>
+              <h3 class="project-title">Global Water Pollution &amp;<br><em>Infant Mortality</em></h3>
+            </div>
+            <a class="repo-link" href="https://github.com/siddharth9729/water-pollution-infant-mortality" target="_blank" rel="noopener">View repository
+              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="project-intro">
+            <p>I took a 24-column public-health dataset covering 3,000 region-year records across 10 countries and 25 years (2000–2024), fixed encoding-corrupted column names and missing treatment entries in Pandas, then tested a hypothesis: does lead in water drive infant mortality?</p>
+            <p>The correlation came back at −0.01. So I checked every other numeric variable against infant mortality too — nothing broke past |r| = 0.04. That null result, reported honestly, became the project's main finding.</p>
+          </div>
+
+          <dl class="stat-row">
+            <div><dt>Rows</dt><dd>3,000</dd></div>
+            <div><dt>Columns</dt><dd>24</dd></div>
+            <div><dt>Variables compared</dt><dd>18</dd></div>
+            <div><dt>Lead vs infant mortality</dt><dd>−0.01</dd></div>
+          </dl>
+
+          <div class="explorer" id="explorer">
+            <div class="explorer-head">
+              <div>
+                <p class="mono-label">Try it — the real data, 3,000 points</p>
+                <h4>Does anything move infant mortality?</h4>
+              </div>
+              <p class="explorer-hint">Pick a variable. Hover the dots.</p>
+            </div>
+            <div class="explorer-body">
+              <div class="chart-wrap">
+                <p class="axis-label axis-y">Infant mortality <span>per 1,000 live births</span></p>
+                <div class="canvas-box">
+                  <canvas id="scatter-canvas" role="img" aria-label="Scatter plot of the selected variable against infant mortality"></canvas>
+                  <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
+                </div>
+                <p class="axis-label axis-x" id="x-label">Lead concentration <span>µg/L</span></p>
+              </div>
+              <aside class="explorer-side">
+                <div class="picker" role="group" aria-label="Variable to plot against infant mortality">
+                  <button type="button" class="var-btn is-active" data-var="lead">Lead concentration</button>
+                  <button type="button" class="var-btn" data-var="healthcare">Healthcare access</button>
+                  <button type="button" class="var-btn" data-var="gdp">GDP per capita</button>
+                  <button type="button" class="var-btn" data-var="cleanwater">Clean water access</button>
+                  <button type="button" class="var-btn" data-var="sanitation">Sanitation coverage</button>
+                  <button type="button" class="var-btn" data-var="nitrate">Nitrate level</button>
+                </div>
+                <div class="r-readout" aria-live="polite">
+                  <span class="r-label">Pearson r with infant mortality</span>
+                  <strong id="r-value">−0.013</strong>
+                  <p id="r-note">Effectively no linear relationship — r² shows less than 0.1% of the variation in infant mortality is explained by lead concentration.</p>
+                  <p class="r-meta">n = 3,000 region-year records · 2000–2024</p>
+                </div>
+              </aside>
+            </div>
+            <details class="corr-details">
+              <summary><span class="sum-open">Hide</span><span class="sum-closed">Show</span> all 18 variables, ranked by |r|</summary>
+              <div class="corr-grid" id="corr-grid"></div>
+            </details>
+          </div>
+
+          <p class="feature-note"><strong>Stack:</strong> Python, Pandas, NumPy, Matplotlib, Seaborn, Power BI. Cleaned data exported to CSV; findings presented in a Power BI dashboard and a slide deck.</p>
         </article>
 
-        <article class="project">
-          <h3>Data Analysis Mini Projects</h3>
-          <p class="project-sub">Exploratory data analysis notebooks</p>
-          <p>Four notebooks on real-world datasets: Zomato restaurants, Sleep Health, Netflix (8,809 titles) and IPL (150,460 ball-by-ball deliveries across 755 matches). Covers data cleaning, feature engineering, visual analysis and written summaries of findings.</p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>Pandas</li>
-            <li>NumPy</li>
-            <li>Matplotlib</li>
-            <li>Seaborn</li>
-            <li>Jupyter Notebook</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/siddharth9729/data-analysis-mini-projects" target="_blank" rel="noopener">View repository</a>
+        <!-- Mini projects -->
+        <article class="project reveal" id="mini-project">
+          <div class="project-head">
+            <div>
+              <p class="kicker">Exploratory notebooks · Python · Jupyter</p>
+              <h3 class="project-title">Data Analysis<br><em>Mini Projects</em></h3>
+            </div>
+            <a class="repo-link" href="https://github.com/siddharth9729/data-analysis-mini-projects" target="_blank" rel="noopener">View repository
+              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
+
+          <div class="project-intro">
+            <p>Four datasets with nothing in common except the process: load, clean, question, plot, and write down what holds up. Netflix (8,807 titles), IPL (755 matches, 150,460 deliveries), Zomato restaurant listings and a 374-record sleep-health dataset.</p>
+            <p>Each notebook runs end to end — missing values, engineered features, grouped aggregates, visual checks and a written summary at the bottom. Switch tabs to look at three of them.</p>
+          </div>
+
+          <div class="mini-tabs">
+            <div class="tablist" role="tablist" aria-label="Data Analysis Mini Projects">
+              <button class="tab is-active" id="tab-netflix" role="tab" aria-selected="true" aria-controls="panel-netflix" data-tab="netflix">Netflix</button>
+              <button class="tab" id="tab-ipl" role="tab" aria-selected="false" aria-controls="panel-ipl" data-tab="ipl" tabindex="-1">IPL</button>
+              <button class="tab" id="tab-zomato" role="tab" aria-selected="false" aria-controls="panel-zomato" data-tab="zomato" tabindex="-1">Zomato</button>
+              <button class="tab" id="tab-sleep" role="tab" aria-selected="false" aria-controls="panel-sleep" data-tab="sleep" tabindex="-1">Sleep Health</button>
+            </div>
+
+            <div class="tab-panels">
+              <!-- Netflix -->
+              <section class="tab-panel is-active" id="panel-netflix" role="tabpanel" aria-labelledby="tab-netflix" data-panel="netflix">
+                <div class="panel-copy">
+                  <p class="mono-label">Netflix catalogue · 2010–2021</p>
+                  <h4>Films ruled the library.<br>Then TV caught up.</h4>
+                  <p>Titles by release year across 8,807 rows. Film additions peaked at 767 in 2017–2018; by 2021 TV shows outnumbered films, 315 to 277.</p>
+                  <ul class="fact-list">
+                    <li><span>Movies</span><strong>6,131</strong></li>
+                    <li><span>TV shows</span><strong>2,676</strong></li>
+                    <li><span>Top country</span><strong>United States · 2,818</strong></li>
+                    <li><span>India</span><strong>972 titles</strong></li>
+                  </ul>
+                </div>
+                <div class="panel-chart">
+                  <div class="legend">
+                    <span><i class="swatch swatch-ink"></i>Movies</span>
+                    <span><i class="swatch swatch-accent"></i>TV shows</span>
+                  </div>
+                  <div id="netflix-chart" class="netflix-chart" role="img" aria-label="Stacked bars of Netflix titles by release year from 2010 to 2021, split into movies and TV shows."></div>
+                </div>
+              </section>
+
+              <!-- IPL -->
+              <section class="tab-panel" id="panel-ipl" role="tabpanel" aria-labelledby="tab-ipl" data-panel="ipl" hidden>
+                <div class="panel-copy">
+                  <p class="mono-label">IPL · 755 matches · 150,460 deliveries · 2008–2019</p>
+                  <h4>Twelve seasons of runs,<br>ranked.</h4>
+                  <p>Merged match and ball-by-ball data, filled missing fields, engineered total runs, boundaries and match phases, then grouped across matches. Switch between career runs and team wins.</p>
+                  <ul class="fact-list">
+                    <li><span>Seasons</span><strong>12</strong></li>
+                    <li><span>Matches</span><strong>755</strong></li>
+                    <li><span>Deliveries</span><strong>150,460</strong></li>
+                    <li><span>Toss winner won the match</span><strong>52.2% · 392 of 751</strong></li>
+                  </ul>
+                </div>
+                <div class="panel-chart">
+                  <div class="chart-controls">
+                    <div class="segmented" role="group" aria-label="IPL chart metric">
+                      <button type="button" class="seg is-active" data-ipl="runs">Most runs</button>
+                      <button type="button" class="seg" data-ipl="wins">Most wins</button>
+                    </div>
+                  </div>
+                  <div id="ipl-chart" class="hbars" role="img" aria-label="Bar chart of leading IPL run-scorers" data-metric="runs"></div>
+                </div>
+              </section>
+
+              <!-- Zomato -->
+              <section class="tab-panel" id="panel-zomato" role="tabpanel" aria-labelledby="tab-zomato" data-panel="zomato" hidden>
+                <div class="panel-copy">
+                  <p class="mono-label">Zomato · restaurant listings</p>
+                  <h4>Ratings, cuisines and the cost of eating out.</h4>
+                  <p>EDA on restaurant listings covering locations, cuisines, cost for two, online ordering, table booking and the shape of ratings across cities — including how dining and delivery scores differ.</p>
+                  <ul class="fact-list">
+                    <li><span>Mean delivery rating</span><strong>3.97</strong></li>
+                    <li><span>Mean dining rating</span><strong>3.83</strong></li>
+                    <li><span>Highest city average</span><strong>Kolkata · 3.99</strong></li>
+                  </ul>
+                </div>
+                <div class="panel-chart panel-questions">
+                  <p class="mono-label">Questions the notebook asks</p>
+                  <ol class="q-list">
+                    <li>Which cuisines show up most often?</li>
+                    <li>Does cost for two relate to rating?</li>
+                    <li>How many restaurants take online orders or table bookings?</li>
+                    <li>How are ratings distributed across cities?</li>
+                    <li>Do highly-rated restaurants cluster in certain locations?</li>
+                  </ol>
+                </div>
+              </section>
+
+              <!-- Sleep -->
+              <section class="tab-panel" id="panel-sleep" role="tabpanel" aria-labelledby="tab-sleep" data-panel="sleep" hidden>
+                <div class="panel-copy">
+                  <p class="mono-label">Sleep Health · 374 records</p>
+                  <h4>Sleep duration, stress and the things around them.</h4>
+                  <p>A 13-column lifestyle and health survey cleaned down to 12 columns: <code>Person ID</code> dropped, missing sleep-disorder entries set to <em>No Disorder</em>, then split across three groups and checked for patterns.</p>
+                  <ul class="fact-list">
+                    <li><span>Records</span><strong>374</strong></li>
+                    <li><span>Columns after cleaning</span><strong>12</strong></li>
+                    <li><span>Sleep-disorder groups</span><strong>None · Sleep Apnea · Insomnia</strong></li>
+                    <li><span>Factors checked</span><strong>Stress, activity, BMI, occupation, blood pressure</strong></li>
+                  </ul>
+                </div>
+                <div class="panel-chart panel-questions">
+                  <p class="mono-label">What the analysis covers</p>
+                  <ol class="q-list">
+                    <li>How are sleep duration and quality distributed?</li>
+                    <li>Does stress level move with sleep quality?</li>
+                    <li>How does physical activity relate to sleep?</li>
+                    <li>Which occupations report the highest stress?</li>
+                    <li>How do BMI categories and sleep disorders overlap?</li>
+                  </ol>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <p class="feature-note"><strong>Stack:</strong> Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook. Notebooks cover data cleaning, feature engineering, groupby aggregation, visual analysis and written findings.</p>
         </article>
       </div>
     </section>
 
-    <section class="section container" id="skills">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <p>Python, SQL</p>
+    <!-- TOOLBOX -->
+    <section class="section toolbox" id="toolbox">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <div>
+            <h2 class="sec-title">Toolbox</h2>
+            <p class="sec-sub">What I reach for at each step, from a raw CSV to a conclusion someone else can check.</p>
+          </div>
+        </header>
+
+        <div class="tool-grid">
+          <div class="tool-group reveal">
+            <h3 class="mono-label">Languages</h3>
+            <ul class="tool-list"><li>Python</li><li>SQL</li></ul>
+          </div>
+          <div class="tool-group reveal">
+            <h3 class="mono-label">Libraries</h3>
+            <ul class="tool-list"><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li></ul>
+          </div>
+          <div class="tool-group reveal">
+            <h3 class="mono-label">Analysis</h3>
+            <ul class="tool-list"><li>Data cleaning</li><li>EDA</li><li>Statistics</li><li>Correlation analysis</li><li>Data visualization</li></ul>
+          </div>
+          <div class="tool-group reveal">
+            <h3 class="mono-label">Tools</h3>
+            <ul class="tool-list"><li>Power BI</li><li>MS Excel</li><li>Jupyter Notebook</li><li>Git</li><li>GitHub</li><li>Linux</li><li>VS Code</li></ul>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Libraries</h3>
-          <p>Pandas, NumPy, Matplotlib, Seaborn</p>
-        </div>
-        <div class="skill-group">
-          <h3>Data &amp; Analytics</h3>
-          <p>Data Cleaning, Exploratory Data Analysis (EDA), Statistics, Correlation Analysis, Data Visualization</p>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <p>Power BI, MS Excel, Jupyter Notebook, Git, GitHub, Linux, VS Code</p>
+
+        <div class="process">
+          <div class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3>Clean first</h3>
+            <p>Column names, missing values, types, duplicates. If the table is wrong, every chart after it is wrong too.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">02</span>
+            <h3>Ask one question</h3>
+            <p>A hypothesis, a variable, a plot. Most of the work is checking whether a pattern survives a second look.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">03</span>
+            <h3>Write down what holds</h3>
+            <p>A finding only counts if someone else can follow it. Notebooks, READMEs and summaries stay in the repo.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section container" id="education">
-      <h2>Education</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <h3>B.Tech in Computer Science and Engineering (Data Science Specialization)</h3>
-          <span class="entry-date">2024–2028</span>
-        </div>
-        <p class="entry-meta">CGC Jhanjeri, Chandigarh · CGPA: 7.8/10</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Senior Secondary (Class XII)</h3>
-          <span class="entry-date">2023</span>
-        </div>
-        <p class="entry-meta">New Happy Public School · 76%</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Secondary (Class X)</h3>
-          <span class="entry-date">2021</span>
-        </div>
-        <p class="entry-meta">New Happy Public School · 76%</p>
-      </div>
+    <!-- BACKGROUND -->
+    <section class="section background" id="background">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <div>
+            <h2 class="sec-title">Background</h2>
+            <p class="sec-sub">Where I study, what I've certified, and what I'm practising now.</p>
+          </div>
+        </header>
 
-      <h2 class="sub-heading">Certifications</h2>
-      <ul class="plain-list">
-        <li>AWS Data Engineering Training Certificate <span class="list-date">Sep 2026</span></li>
-        <li>Infosys Springboard: Programming Fundamentals using Python <span class="list-date">Feb 2025</span></li>
-      </ul>
+        <div class="bg-grid">
+          <div class="bg-col reveal">
+            <p class="mono-label">Education</p>
+            <div class="timeline">
+              <article class="tl-item">
+                <span class="tl-when">2024 — 2028</span>
+                <h3>B.Tech, Computer Science &amp; Engineering <span>Data Science Specialization</span></h3>
+                <p>CGC Jhanjeri, Chandigarh · CGPA 7.8 / 10</p>
+              </article>
+              <article class="tl-item">
+                <span class="tl-when">2023</span>
+                <h3>Senior Secondary (Class XII)</h3>
+                <p>New Happy Public School · 76%</p>
+              </article>
+              <article class="tl-item">
+                <span class="tl-when">2021</span>
+                <h3>Secondary (Class X)</h3>
+                <p>New Happy Public School · 76%</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="bg-col reveal">
+            <p class="mono-label">Certifications</p>
+            <div class="certs">
+              <article class="cert-item">
+                <span class="tl-when">Sep 2026</span>
+                <h3>AWS Data Engineering Training Certificate</h3>
+              </article>
+              <article class="cert-item">
+                <span class="tl-when">Feb 2025</span>
+                <h3>Infosys Springboard — Programming Fundamentals using Python</h3>
+              </article>
+            </div>
+            <div class="now-box">
+              <p class="mono-label">Right now</p>
+              <p>Strengthening SQL, statistics and Python by building in public. Every project above lives in a public repository — including this site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section container" id="contact">
-      <h2>Contact</h2>
-      <div class="contact-box">
-        <p>I'm open to data analyst and business intelligence internships. The easiest way to reach me is by email.</p>
-        <p class="contact-links">
-          <a href="mailto:siddharthsinghworkk@gmail.com">siddharthsinghworkk@gmail.com</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://www.linkedin.com/in/siddharthsinghworkk" target="_blank" rel="noopener">LinkedIn</a>
-          <span aria-hidden="true">·</span>
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="mono-label reveal">04 — Contact</p>
+        <h2 class="contact-title reveal">Have an internship, or data that needs <em>a closer look?</em></h2>
+        <a class="email-link reveal" href="mailto:siddharthsinghworkk@gmail.com">siddharthsinghworkk@gmail.com
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 14.5 14.5 3.5M6 3.5h8.5V12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="contact-links reveal">
           <a href="https://github.com/siddharth9729" target="_blank" rel="noopener">GitHub</a>
-          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/siddharthsinghworkk" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.kaggle.com/siddharthsingh431" target="_blank" rel="noopener">Kaggle</a>
-        </p>
+          <a href="resume.pdf" target="_blank" rel="noopener">Résumé · PDF</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Siddharth Singh</p>
+    <div class="wrap footer-inner">
+      <p>© 2026 Siddharth Singh · Chandigarh, India</p>
+      <p>HTML, CSS &amp; JavaScript — no templates. Hosted on GitHub Pages.</p>
     </div>
   </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
